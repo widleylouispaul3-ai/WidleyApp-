@@ -10,36 +10,39 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Telechaje pwojè a
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Enstale Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Enstale Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - name: Enstale Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
 
-      - name: Enstale depandans yo
+      - name: Install dependencies
         run: npm ci
 
-      - name: Prepare aplikasyon an
+      - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Konpile APK la
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Sove APK la
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: WidleyApp-APK
