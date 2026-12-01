@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">widleyapp</string>
+    <string name="title_activity_main">widleyapp</string>
+    <string name="package_name">com.widley.app</string>
+    <string name="custom_url_scheme">com.widley.app</string>
+</resources>
