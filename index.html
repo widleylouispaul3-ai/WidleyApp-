@@ -3,11 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1a">
 <title>WidleyApp</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#080d1a;color:white;padding-bottom:85px}
+header{padding:25px 20px;background:linear-gradient(135deg,#101d38,#080d1a)}
+.logo{font-size:26px;font-weight:bold;color:#28c7ff}
+.logo span{color:white}
+.subtitle{color:#9eabc2;font-size:13px;margin-top:7px}
+.welcome{padding:25px 20px}
+.welcome h1{font-size:25px;margin-bottom:10px}
+.welcome h1 span{color:#28c7ff}
+.welcome p{color:#a6b3ca;line-height:1.5}
+.search{margin:0 20px 25px;background:#121e33;border:1px solid #203b5e;border-radius:12px;padding:14px;display:flex;gap:10px}
+.search input{background:transparent;border:none;outline:none;color:white;width:100%;font-size:15px}
+.section-title{margin:20px;font-size:19px}
+.services{padding:0 20px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.service{background:linear-gradient(145deg,#14243d,#0d1729);border:1px solid #203c60;border-radius:15px;padding:20px 15px;min-height:145px}
+.icon{font-size:27px;margin-bottom:15px}
+.service h3{font-size:15px;margin-bottom:8px}
+.service p{font-size:12px;color:#9eabc2;line-height:1.4}
+.feature{margin:25px 20px;padding:20px;border-radius:15px;background:linear-gradient(120deg,#073b64,#102344);border:1px solid #1679b9}
+.feature h2{font-size:18px;margin-bottom:8px}
+.feature p{color:#c3d7ed;font-size:13px;line-height:1.5}
+nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:#0d1729;border-top:1px solid #203c60;padding:14px 5px}
+nav button{background:transparent;color:#9eabc2;border:none;font-size:12px}
+#message{margin:20px;padding:15px;background:#122541;border-radius:12px;color:#28c7ff;display:none}
+</style>
 </head>
-<body style="background:#101827;color:white;text-align:center;font-family:Arial;padding:40px">
-<h1 style="color:#38bdf8">WidleyApp</h1>
-<p>Bienvenue dans ma première application !</p>
-<button onclick="alert('Bienvenue chez Widley !')">Commencer</button>
+<body>
+<header>
+<div class="logo">WIDLEY<span>APP</span></div>
+<p class="subtitle">Your technology world</p>
+</header>
+
+<section class="welcome">
+<h1>Bienvenue sur <span>WidleyApp</span></h1>
+<p>Explorez la technologie, apprenez de nouvelles compétences et découvrez des outils numériques.</p>
+</section>
+
+<div class="search">
+<span>🔎</span>
+<input id="searchInput" placeholder="Rechercher un service...">
+</div>
+
+<h2 class="section-title">Nos services</h2>
+
+<section class="services">
+<div class="service" data-name="programmation coding">
+<div class="icon">💻</div>
+<h3>Programmation</h3>
+<p>Découvrez le développement informatique.</p>
+</div>
+<div class="service" data-name="intelligence artificielle ia">
+<div class="icon">🤖</div>
+<h3>Intelligence artificielle</h3>
+<p>Explorez les outils et technologies IA.</p>
+</div>
+<div class="service" data-name="formation apprentissage cours">
+<div class="icon">🎓</div>
+<h3>Apprentissage</h3>
+<p>Apprenez l'informatique et les nouvelles technologies.</p>
+</div>
+<div class="service" data-name="mobile telephone android">
+<div class="icon">📱</div>
+<h3>Outils mobiles</h3>
+<p>Découvrez des astuces pour téléphone.</p>
+</div>
+<div class="service" data-name="internet reseau">
+<div class="icon">🌐</div>
+<h3>Internet</h3>
+<p>Explorez le monde du numérique et du web.</p>
+</div>
+<div class="service" data-name="astuces technologie conseils">
+<div class="icon">⚡</div>
+<h3>Astuces tech</h3>
+<p>Découvrez des conseils technologiques.</p>
+</div>
+</section>
+
+<div class="feature">
+<h2>🚀 L'avenir commence ici</h2>
+<p>WidleyApp est votre espace pour découvrir, apprendre et évoluer dans le monde de la technologie.</p>
+</div>
+
+<div id="message"></div>
+
+<nav>
+<button onclick="showMessage('Bienvenue sur WidleyApp.')">⌂<br>Accueil</button>
+<button onclick="showMessage('La section Explorer arrive bientôt.')">◇<br>Explorer</button>
+<button onclick="showMessage('Votre profil arrive bientôt.')">◉<br>Profil</button>
+</nav>
+
+<script>
+const searchInput=document.getElementById("searchInput");
+const services=document.querySelectorAll(".service");
+
+searchInput.addEventListener("input",function(){
+const value=this.value.toLowerCase();
+services.forEach(service=>{
+service.style.display=service.dataset.name.includes(value) || service.innerText.toLowerCase().includes(value)?"block":"none";
+});
+});
+
+function showMessage(text){
+const message=document.getElementById("message");
+message.textContent=text;
+message.style.display="block";
+}
+</script>
 </body>
 </html>
