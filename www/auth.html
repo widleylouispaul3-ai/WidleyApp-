@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1a">
+<title>Compte WidleyApp</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#080d1a;color:white;padding:25px 18px}
+header{margin-bottom:30px}
+.logo{font-size:27px;font-weight:bold;color:#28c7ff}
+.logo span{color:white}
+.card{background:#12213a;border:1px solid #24466b;border-radius:16px;padding:22px;margin-bottom:18px}
+h2{margin-bottom:12px}
+p{color:#a6b3ca;line-height:1.5;margin-bottom:16px}
+input{width:100%;padding:14px;margin:8px 0;background:#080d1a;border:1px solid #294568;border-radius:9px;color:white;font-size:15px}
+button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:9px;background:#168ed0;color:white;font-weight:bold;font-size:15px}
+.secondary{background:#243a58}
+#status{margin-top:15px;color:#28c7ff;line-height:1.5;overflow-wrap:anywhere}
+.hidden{display:none}
+a{color:#28c7ff}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">WIDLEY<span>APP</span></div>
+<p>Espace personnel</p>
+</header>
+
+<section class="card" id="authBox">
+<h2 id="formTitle">Créer un compte</h2>
+<p>Inscris-toi ou connecte-toi à ton compte WidleyApp.</p>
+
+<input id="email" type="email" placeholder="Adresse e-mail">
+<input id="password" type="password" placeholder="Mot de passe">
+
+<button id="registerBtn">Créer mon compte</button>
+<button id="loginBtn" class="secondary">Se connecter</button>
+<p id="status"></p>
+</section>
+
+<section class="card hidden" id="profileBox">
+<h2>Mon profil</h2>
+<p>Tu es connecté à WidleyApp.</p>
+<p id="userEmail"></p>
+<button id="logoutBtn">Se déconnecter</button>
+</section>
+
+<button class="secondary" onclick="location.href='index.html'">
+Retour à l'accueil
+</button>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyAtJ3WYNkbFLu96xn7yicn_UAA6f8oXeRc",
+authDomain: "widleyapp.firebaseapp.com",
+projectId: "widleyapp",
+storageBucket: "widleyapp.firebasestorage.app",
+messagingSenderId: "759421639671",
+appId: "1:759421639671:web:e77b4915a4738ca5afecf2",
+measurementId: "G-4M3N4D3V6Y"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const status = document.getElementById("status");
+
+document.getElementById("registerBtn").onclick = async () => {
+status.textContent = "Création du compte...";
+try {
+await createUserWithEmailAndPassword(
+auth, email.value.trim(), password.value
+);
+status.textContent = "Compte créé avec succès !";
+} catch(error) {
+status.textContent = "Erreur : " + error.message;
+}
+};
+
+document.getElementById("loginBtn").onclick = async () => {
+status.textContent = "Connexion...";
+try {
+await signInWithEmailAndPassword(
+auth, email.value.trim(), password.value
+);
+status.textContent = "Connexion réussie !";
+} catch(error) {
+status.textContent = "Erreur : " + error.message;
+}
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+try {
+await signOut(auth);
+status.textContent = "Déconnexion réussie.";
+} catch(error) {
+status.textContent = "Erreur : " + error.message;
+}
+};
+
+onAuthStateChanged(auth, user => {
+document.getElementById("authBox").classList.toggle("hidden", !!user);
+document.getElementById("profileBox").classList.toggle("hidden", !user);
+
+if(user) {
+document.getElementById("userEmail").textContent =
+"Adresse e-mail : " + user.email;
+}
+});
+</script>
+</body>
+</html>
