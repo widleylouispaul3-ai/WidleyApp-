@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1a">
+<title>WidleyApp Academy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d1a;color:white;font-family:Arial,sans-serif;padding-bottom:30px}
+header{padding:22px;background:#101d38}
+.logo{font-size:25px;font-weight:bold;color:#28c7ff}
+.logo span{color:white}
+.subtitle{color:#9eabc2;margin-top:6px;font-size:13px}
+main{padding:20px}
+h1{font-size:23px;margin-bottom:12px}
+p{color:#b6c4d8;line-height:1.6}
+h2{font-size:19px;margin:22px 0 14px}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.course{background:#12213a;border:1px solid #24466c;border-radius:14px;padding:17px;min-height:135px;color:white;text-align:left}
+.course .icon{font-size:28px;margin-bottom:12px}
+.course h3{font-size:16px;margin-bottom:7px}
+.course p{font-size:12px}
+button{cursor:pointer}
+.primary{background:#087dbb;color:white;border:0;border-radius:10px;padding:13px 18px;margin-top:18px}
+.back{background:#14243d;color:#28c7ff;border:1px solid #285078;border-radius:9px;padding:10px 14px;margin-bottom:20px}
+.panel{background:#10203a;border:1px solid #24466c;border-radius:13px;padding:17px;margin-top:17px}
+.lesson{display:none}
+.lesson pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#050b15;color:#62d8ff;padding:15px;border-radius:10px;margin:14px 0;font-size:13px}
+.lesson li{margin:10px 0 10px 20px;color:#d4dfed;line-height:1.5}
+.option{display:block;width:100%;text-align:left;padding:13px;margin-top:10px;border-radius:9px;border:1px solid #315477;background:#14243d;color:white}
+#result{margin-top:14px;color:#42d9a0}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">WIDLEY<span>APP</span></div>
+<div class="subtitle">Technology • Learning • Innovation</div>
+</header>
+
+<main>
+<section id="academy">
+<h1>Programmation Academy</h1>
+<p>Apprenez à programmer étape par étape. Aprann pwograme etap pa etap, an Français et en Kreyòl.</p>
+
+<h2>Nos formations / Fòmasyon nou yo</h2>
+
+<div class="courses">
+<button class="course" onclick="openLesson('html')">
+<div class="icon">🌐</div>
+<h3>HTML</h3>
+<p>Créer des pages web / Kreye paj entènèt</p>
+</button>
+
+<button class="course" onclick="openLesson('css')">
+<div class="icon">🎨</div>
+<h3>CSS</h3>
+<p>Styliser les pages / Bay paj yo bèl aparans</p>
+</button>
+
+<button class="course" onclick="openLesson('js')">
+<div class="icon">⚡</div>
+<h3>JavaScript</h3>
+<p>Rendre les pages interactives / Fè paj yo reyaji</p>
+</button>
+
+<button class="course" onclick="openLesson('python')">
+<div class="icon">🐍</div>
+<h3>Python</h3>
+<p>Apprendre à programmer / Aprann pwograme</p>
+</button>
+</div>
+</section>
+
+<section id="lesson" class="lesson">
+<button class="back" onclick="goBack()">← Retour / Retounen</button>
+<h1 id="lessonTitle"></h1>
+<div id="lessonContent"></div>
+</section>
+</main>
+
+<script>
+const lessons={
+html:{
+title:"HTML — Leçon 1",
+intro:"HTML signifie HyperText Markup Language. Se langaj ki sèvi pou konstwi estrikti yon paj entènèt.",
+explain:"HTML permet de créer les titres, les paragraphes, les images et les liens. Li òganize sa moun ap wè sou yon paj entènèt.",
+code:"<!DOCTYPE html>\n<html>\n<head>\n  <title>Ma première page</title>\n</head>\n<body>\n  <h1>Bonjour WidleyApp</h1>\n  <p>Je commence à apprendre HTML.</p>\n</body>\n</html>",
+question:"Quelle balise sert à créer un grand titre ? / Ki baliz ki sèvi pou kreye yon gwo tit ?",
+answers:["<p>","<h1>","<img>"],
+correct:1
+},
+css:{
+title:"CSS — Introduction",
+intro:"CSS signifie Cascading Style Sheets. Li sèvi pou dekore paj entènèt.",
+explain:"Avec CSS, on peut changer les couleurs, les tailles, les espacements et les dispositions.",
+code:"h1 {\n  color: blue;\n  font-size: 30px;\n}",
+question:"CSS sert principalement à quoi ? / Pou kisa CSS sèvi ?",
+answers:["Décorer une page / Dekore paj","Créer une base de données","Éteindre le téléphone"],
+correct:0
+},
+js:{
+title:"JavaScript — Introduction",
+intro:"JavaScript est un langage de programmation pour rendre les pages web interactives.",
+explain:"Li pèmèt bouton yo reyaji, chanje kontni paj la epi fè kalkil.",
+code:"alert('Bienvenue sur WidleyApp !');",
+question:"JavaScript permet de rendre une page...",
+answers:["Interactive","Uniquement imprimable","Sans couleur"],
+correct:0
+},
+python:{
+title:"Python — Introduction",
+intro:"Python est un langage de programmation facile à lire pour les débutants.",
+explain:"Li ka sèvi pou kreye aplikasyon, fè kalkil, analize done ak anpil lòt bagay.",
+code:"nom = 'WidleyApp'\nprint('Bonjour', nom)",
+question:"Quelle commande affiche un texte en Python ?",
+answers:["show()","print()","writeHTML()"],
+correct:1
+}
+};
+
+function openLesson(id){
+const item=lessons[id];
+document.getElementById("academy").style.display="none";
+document.getElementById("lesson").style.display="block";
+document.getElementById("lessonTitle").textContent=item.title;
+document.getElementById("lessonContent").innerHTML=`
+<div class="panel">
+<h3>📘 Explication / Eksplikasyon</h3>
+<p>${item.intro}</p>
+<br><p>${item.explain}</p>
+</div>
+<div class="panel">
+<h3>💻 Exemple de code / Egzanp kòd</h3>
+<pre></pre>
+<p>Étudiez cet exemple. / Etidye egzanp sa a.</p>
+</div>
+<div class="panel">
+<h3>🧠 Quiz</h3>
+<p>${item.question}</p>
+<div id="answers"></div>
+<div id="result"></div>
+</div>`;
+document.querySelector("pre").textContent=item.code;
+const answers=document.getElementById("answers");
+item.answers.forEach((answer,index)=>{
+const button=document.createElement("button");
+button.className="option";
+button.textContent=answer;
+button.onclick=()=>{
+document.getElementById("result").textContent=
+index===item.correct?"Bonne réponse ! Bravo ! / Bon repons !":"Essaie encore. / Eseye ankò.";
+};
+answers.appendChild(button);
+});
+window.scrollTo(0,0);
+}
+
+function goBack(){
+document.getElementById("lesson").style.display="none";
+document.getElementById("academy").style.display="block";
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
