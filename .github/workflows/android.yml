@@ -1,0 +1,46 @@
+name: Build WidleyApp APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Telechaje pwojè a
+        uses: actions/checkout@v4
+
+      - name: Enstale Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Enstale Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Enstale Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Enstale depandans yo
+        run: npm ci
+
+      - name: Prepare aplikasyon an
+        run: npx cap sync android
+
+      - name: Konpile APK la
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Sove APK la
+        uses: actions/upload-artifact@v4
+        with:
+          name: WidleyApp-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
